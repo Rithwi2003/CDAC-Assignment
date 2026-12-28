@@ -33,7 +33,20 @@ def home():
     }
 @app.get("/employees")
 def get_employees():
-    return employees,200
+    
+    return {
+        "data": employees
+    }
+@app.get("/employees/<int:id>")
+def get_employee(id):
+    for employee in employees:
+        if employee["id"]==id:
+            return {
+                "data": employee
+            }
+    return {
+        "message": "Employee not found"
+    }, 404
 
 if __name__=="__main__":
     app.run(debug=True)
